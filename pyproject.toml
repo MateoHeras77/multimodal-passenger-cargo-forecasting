@@ -1,0 +1,48 @@
+[project]
+name = "multimodal-passenger-cargo-forecasting"
+version = "1.0.0"
+description = "Unified forecasting model for passenger volumes and cargo tonnage at YYZ airport, capturing interdependencies via VAR, LSTM, and Transformer architectures."
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [
+    {name = "Mateo Heras"},
+]
+
+dependencies = [
+    "numpy>=1.26,<2.0",
+    "pandas>=2.2",
+    "scipy>=1.12",
+    "statsmodels>=0.14",
+    "scikit-learn>=1.4",
+    "torch>=2.2",
+    "plotly>=5.19",
+    "kaleido>=0.2.1",
+    "shap>=0.45",
+    "jupyter>=1.0",
+    "nbformat>=5.10",
+    "ipykernel>=6.29",
+    "ipywidgets>=8.1",
+    "tqdm>=4.66",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "ruff>=0.3",
+    "pytest>=8.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
